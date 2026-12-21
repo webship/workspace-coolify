@@ -544,8 +544,15 @@ foreach ([${emails}] as \$email) {
 }
 
 # What the app and its server hold, one sorted line each, to compare test runs. The app's own helpers on the server
-# (its proxy, its metrics agent and their images) are left out: they come and go on the app's own schedule.
+# (its proxy, its metrics agent and their images) are left out: they come and go on the app's own schedule. The app
+# removes what a deleted resource ran in a job of its queue, so the counts wait (at most two minutes) for its queues
+# to empty first.
 function coolify_counts() {
+  local i ;
+  for i in $(seq 1 60) ; do
+    [ "$(coolify_php 'echo Illuminate\Support\Facades\Queue::size("high") + Illuminate\Support\Facades\Queue::size("default");' 2>/dev/null)" = "0" ] && break ;
+    sleep 2 ;
+  done
   coolify_php '
 use App\Models\User; use App\Models\Team; use App\Models\Project; use App\Models\Environment; use App\Models\Application; use App\Models\Server; use App\Models\Service;
 $line = fn ($label, $items) => print($label . ": " . (count($items) ? implode(" ", collect($items)->sort()->values()->all()) : "none") . "\n");
