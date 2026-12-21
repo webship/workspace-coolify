@@ -1,0 +1,110 @@
+{
+  "name": "@webship.co/workspace-coolify",
+  "version": "1.0.0",
+  "description": "Coolify for Webship Workspace: the builder (`cmd-coolify-project.sh`, the self-hosted PaaS from its official image with its PostgreSQL and Redis in a project of its own, managing a sandboxed server of the project's own: Docker in Docker with SSH, never the host's socket or SSH to the host; with --install the test content of the step pack, with --add-users the default accounts) and the CLI tool (the docker CLI on that server, the app's console, a restart, the log, what it holds, the accounts) in every sites folder, the Coolify step pack wired into the testing setup, and its AI items in their folders: two agents, a skill, a command and two prompts.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "ISC",
+  "funding": {
+    "type": "individual",
+    "url": "https://webship.co/sponsor"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/workspace-coolify.git"
+  },
+  "files": [
+    "dist/src",
+    "ai",
+    "commands",
+    "features",
+    "scripts",
+    "testing",
+    "README.md",
+    "i18n"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "i18n": "node ${WORKSPACE_APP:-node_modules/@webship.co/workspace/core/workspace-app}/i18n-extract.mts --dir ."
+  },
+  "workspacePlugin": {
+    "name": "coolify",
+    "label": "Coolify",
+    "summary": "A builder for Coolify self-hosted PaaS apps (a sandboxed server of their own, the test content of its step pack, the default accounts), and their tools",
+    "needs": [
+      [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "ai-agents",
+      "ai-skills",
+      "ai-commands",
+      "ai-prompts"
+    ],
+    "commands": {
+      "types": [
+        "sites"
+      ],
+      "workspaces": [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "files": [
+        "commands/cmd-coolify-project.sh",
+        "commands/cmd-tools-coolify-cli.sh"
+      ]
+    },
+    "scripts": {
+      "functions": [
+        "scripts/functions/fun-coolify.sh"
+      ],
+      "args": [
+        "scripts/args/arg-coolify.sh",
+        "scripts/args/arg-coolify-cli.sh"
+      ],
+      "machine": [
+        "testing/site.feature"
+      ]
+    },
+    "ai": {
+      "agents": [
+        "ai/agents/coolify-site-builder.md",
+        "ai/agents/coolify-tester.md"
+      ],
+      "skills": [
+        "ai/skills/coolify-scenarios"
+      ],
+      "commands": [
+        "ai/commands/coolify-test.md"
+      ],
+      "prompts": [
+        "ai/prompts/coolify-build-and-test.md",
+        "ai/prompts/coolify-scenarios-for-an-area.md"
+      ]
+    },
+    "features": [
+      "features/coolify.feature"
+    ],
+    "translations": {
+      "ar": "i18n/ar.json"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@webship.co/workspace-plugin-api": "^1.0.16",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

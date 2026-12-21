@@ -1,0 +1,14 @@
+{
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos):": "--install --add-users` من مجلد مواقع (dev وtest وsandboxes وdemos):",
+  ".ddev.site to the app (the official coollabsio/coolify image, with its PostgreSQL and Redis),": ".ddev.site إلى التطبيق (الصورة الرسمية coollabsio/coolify، مع PostgreSQL وRedis الخاصين به)،",
+  "` runs the docker CLI on the project's own server, `--artisan": "` يشغّل أداة docker على خادم المشروع نفسه، و`--artisan",
+  "` says what the app is; `--docker": "` يعرض ما هو التطبيق؛ `--docker",
+  "` sets up webship-js with the Coolify step pack; `--run` runs the suite.": "` يُعدّ webship-js مع حزمة خطوات Coolify؛ و`--run` يشغّل مجموعة الاختبارات.",
+  "` the app's console,": "` وحدة تحكّم التطبيق،",
+  "`bash cmd-coolify-project.sh": "`bash cmd-coolify-project.sh",
+  "`bash cmd-tools-coolify-cli.sh": "`bash cmd-tools-coolify-cli.sh",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "a DDEV project of type php with no database container of DDEV's, whose nginx sends https://": "مشروع DDEV من نوع php بلا حاوية قاعدة بيانات من DDEV، يرسل nginx فيه https://",
+  "Coolify": "Coolify",
+  "A builder for Coolify self-hosted PaaS apps (a sandboxed server of their own, the test content of its step pack, the default accounts), and their tools": "منشئ لتطبيقات منصة النشر الذاتية Coolify (بخادم معزول خاص بها، ومحتوى الاختبار لحزمة خطواتها، والحسابات الافتراضية)، وأدواتها"
+}
