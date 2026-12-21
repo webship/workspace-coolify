@@ -1,0 +1,12 @@
+[
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos):",
+  ".ddev.site to the app (the official coollabsio/coolify image, with its PostgreSQL and Redis),",
+  "` runs the docker CLI on the project's own server, `--artisan",
+  "` says what the app is; `--docker",
+  "` sets up webship-js with the Coolify step pack; `--run` runs the suite.",
+  "` the app's console,",
+  "`bash cmd-coolify-project.sh",
+  "`bash cmd-tools-coolify-cli.sh",
+  "`bash cmd-tools-testing.sh",
+  "a DDEV project of type php with no database container of DDEV's, whose nginx sends https://"
+]
